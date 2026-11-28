@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arielle Mompoint — AI &amp; Legal Reasoning Portfolio</title>
+<meta name="description" content="Portfolio of Arielle Mompoint, J.D. candidate 2028 at Howard University School of Law: three AI-assisted projects in cybersecurity, privacy and legal workflow design.">
+<meta name="theme-color" content="#C7808A">
+<style>
+@font-face{font-family:"Instrument Serif";src:url(assets/fonts/instrument-serif-latin-400-normal.woff2) format("woff2");font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(assets/fonts/instrument-serif-latin-400-italic.woff2) format("woff2");font-style:italic;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url(assets/fonts/inter-tight-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Reenie Beanie";src:url(assets/fonts/reenie-beanie-latin-400-normal.woff2) format("woff2");font-display:swap}
+
+:root{
+  --rose:#C7808A; --rose-d:#A9606C; --blush:#F3D9D5; --cream:#FCF1E8; --paper:#EFE3D0;
+  --ink:#2B2024; --wine:#8E2F46; --muted:#6B5A5E; --line:rgba(43,32,36,.22);
+  --serif:"Instrument Serif",Georgia,serif; --sans:"Inter Tight",system-ui,sans-serif; --hand:"Reenie Beanie","Bradley Hand",cursive;
+  --pad:clamp(20px,5vw,72px); --max:1240px;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);font-size:clamp(16px,1.05vw + 11px,18.5px);line-height:1.62;color:var(--ink);background:var(--cream);overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--wine);outline-offset:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding-inline:var(--pad)}
+.grain{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .2 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.eyebrow{font-size:.74rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.hand{font-family:var(--hand);font-weight:400;letter-spacing:.01em}
+
+/* ---------- top bar + hero ---------- */
+.hero{background:var(--rose);color:var(--ink);position:relative}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:20px var(--pad);border-bottom:1.5px solid var(--ink);font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;font-weight:500}
+.bar .logo{font-family:var(--serif);font-size:1.5rem;letter-spacing:0;text-transform:none}
+.bar nav{display:flex;gap:clamp(14px,3vw,36px)}
+.bar a{text-decoration:none}.bar a:hover{text-decoration:underline;text-underline-offset:5px}
+.hero-body{padding:clamp(28px,5vw,64px) var(--pad) clamp(32px,5vw,64px)}
+.mark{position:relative;line-height:.8}
+.mark .first{display:block;font-family:var(--serif);font-style:italic;font-size:clamp(2.6rem,10vw,9rem);color:var(--cream);line-height:1;margin-bottom:-.06em;padding-left:.04em;position:relative;z-index:2}
+.mark h1{font-weight:800;font-size:17.3vw;letter-spacing:-.055em;line-height:.8;margin-left:-.04em;white-space:nowrap}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:28px;margin-top:clamp(28px,4vw,52px);align-items:end}
+.hero-grid .claim{font-family:var(--serif);font-size:clamp(1.7rem,3.6vw,3.1rem);line-height:1.08;max-width:19ch}
+.hero-grid .claim em{color:var(--cream)}
+.hero-meta{font-size:.95rem;max-width:34ch}
+.hero-meta strong{display:block;font-weight:700;margin-bottom:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;list-style:none;padding:0}
+.chips li{border:1.5px solid var(--ink);border-radius:99px;padding:3px 13px;font-size:.8rem;font-weight:500}
+@media(min-width:860px){.hero-grid{grid-template-columns:1.5fr 1fr}.hero-meta{justify-self:end}}
+
+/* ---------- profile ---------- */
+.profile{padding:clamp(56px,9vw,128px) 0;position:relative}
+.profile .wrap{display:grid;gap:clamp(28px,5vw,80px)}
+@media(min-width:900px){.profile .wrap{grid-template-columns:5fr 7fr}}
+.profile h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,6vw,5.2rem);line-height:.98}
+.profile h2 em{color:var(--wine)}
+.profile .stamp{margin-top:26px;display:inline-block;transform:rotate(-3deg);font-size:2.1rem;color:var(--wine);line-height:1}
+.profile .stamp small{display:block;font-family:var(--sans);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--ink);margin-top:8px;transform:rotate(3deg)}
+.prose p+p{margin-top:1.05em}
+.prose .lede{font-family:var(--serif);font-size:clamp(1.35rem,2.2vw,1.8rem);line-height:1.28}
+.three{list-style:none;padding:0;margin:26px 0;border-top:1.5px solid var(--ink)}
+.three li{display:grid;grid-template-columns:2.6rem 1fr;gap:6px 12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.three b{font-family:var(--serif);font-size:1.7rem;font-weight:400;color:var(--wine);line-height:1.1}
+.three span{font-weight:700}
+.three a{text-decoration:none}.three a:hover span{text-decoration:underline;text-underline-offset:4px}
+.three p{grid-column:2;font-size:.94rem;color:var(--muted)}
+
+/* ---------- entries shared ---------- */
+.entry{padding:clamp(56px,9vw,120px) 0;position:relative}
+.entry-head{display:grid;gap:18px;margin-bottom:clamp(32px,5vw,64px)}
+.entry-head .exh{font-size:clamp(2.2rem,4.6vw,3.6rem);color:var(--wine);line-height:.9;transform:rotate(-2deg);transform-origin:left}
+.entry-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.7rem,7.4vw,6.6rem);line-height:.94;letter-spacing:-.01em;max-width:15ch}
+.entry-head h2 em{color:var(--wine)}
+.entry-head .sum{font-size:clamp(1.05rem,1.4vw,1.3rem);line-height:1.5;max-width:60ch}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.btn{display:inline-flex;align-items:center;gap:.55em;text-decoration:none;font-weight:600;font-size:.92rem;padding:.8em 1.25em;border:1.5px solid var(--ink);border-radius:99px;background:var(--ink);color:var(--cream);transition:transform .15s,background .15s,color .15s}
+.btn:hover{background:var(--wine);border-color:var(--wine);transform:translateY(-2px)}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn.alt:hover{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.btn svg{width:.9em;height:.9em}
+
+.sec{display:grid;gap:10px;padding:clamp(22px,3vw,38px) 0;border-top:1.5px solid var(--ink)}
+@media(min-width:900px){.sec{grid-template-columns:3fr 9fr;gap:40px}.sec>h3{position:sticky;top:24px;align-self:start}}
+.sec>h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.6rem,2.4vw,2.1rem);line-height:1.05}
+.sec .body{max-width:68ch}
+.sec .body p+p{margin-top:1em}
+.sec .body.wide{max-width:none}
+.sec .body p strong{font-weight:700}
+.limits{background:var(--ink);color:var(--cream);border-radius:4px;padding:clamp(22px,3vw,40px)!important;margin-top:clamp(22px,3vw,38px);border-top:0;position:relative}
+.limits>h3{color:var(--blush)}
+.limits .body{max-width:70ch}
+.limits::before{content:"Human in the loop";position:absolute;top:-.55em;right:clamp(16px,3vw,36px);font-family:var(--hand);font-size:2rem;line-height:1;color:var(--cream);background:var(--wine);padding:.05em .45em .1em;transform:rotate(2deg)}
+.shows{margin-top:clamp(22px,3vw,38px);padding:clamp(20px,3vw,40px);background:var(--wine);color:var(--cream);border-radius:4px}
+.shows h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.5rem,2.4vw,2.2rem);line-height:1.1;max-width:34ch}
+.shows .btn{background:var(--cream);color:var(--ink);border-color:var(--cream);margin-top:18px}
+.shows .btn:hover{background:var(--blush);border-color:var(--blush);color:var(--ink)}
+
+.tag-list{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin-top:18px}
+.tag-list li{background:var(--blush);padding:4px 13px;border-radius:99px;font-size:.84rem;font-weight:600}
+
+/* ---------- Entry A ---------- */
+#a{background:var(--cream)}
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:0;margin-top:20px;border-top:1px solid var(--line)}
+.steps li{counter-increment:s;display:grid;grid-template-columns:3.2rem 1fr;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line);font-weight:600}
+.steps li::before{content:counter(s);font-family:var(--serif);font-size:1.9rem;color:var(--wine);font-weight:400;line-height:1}
+@media(min-width:760px){.steps{grid-template-columns:repeat(4,1fr);border-top:0;gap:18px}.steps li{display:block;border:0;border-top:1.5px solid var(--ink);padding-top:12px}.steps li::before{display:block;margin-bottom:8px}}
+.ledger{margin-top:clamp(18px,3vw,30px);border:1.5px solid var(--ink);background:#fff8f2}
+.ledger-h{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 18px;border-bottom:1.5px solid var(--ink);background:var(--ink);color:var(--cream)}
+.ledger-h .hand{font-size:1.6rem;line-height:1}
+.run{display:grid;gap:4px 24px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.run:last-child{border-bottom:0}
+@media(min-width:760px){.run{grid-template-columns:150px 1fr}}
+.run time{font-family:var(--serif);font-size:1.5rem;line-height:1.1}
+.run time small{display:block;font-family:var(--sans);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.excl{list-style:none;padding:0;margin-top:12px;display:grid;gap:8px}
+.excl li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:9px 12px;background:var(--blush);border-left:4px solid var(--wine)}
+.excl s{text-decoration-thickness:2px;text-decoration-color:var(--wine)}
+.excl em{font-size:.74rem;font-style:normal;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--wine)}
+.pull{font-family:var(--serif);font-size:clamp(1.6rem,3.4vw,2.9rem);line-height:1.1;margin:clamp(28px,4vw,56px) 0 0;padding-left:clamp(16px,2vw,28px);border-left:6px solid var(--rose);max-width:26ch}
+.pull cite{display:block;font-family:var(--sans);font-style:normal;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;margin-top:12px;color:var(--muted);font-weight:600}
+
+/* ---------- Entry B ---------- */
+#b{background:var(--blush)}
+#b .tag-list li{background:var(--cream)}
+.rubric{list-style:none;padding:0;counter-reset:r;display:grid;gap:0;margin-top:18px;border-top:1.5px solid var(--ink)}
+.rubric li{counter-increment:r;display:grid;grid-template-columns:2.4rem 1fr;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-weight:600}
+.rubric li::before{content:counter(r);font-family:var(--serif);color:var(--wine);font-size:1.5rem;line-height:1.1;font-weight:400}
+@media(min-width:760px){.rubric{grid-template-columns:1fr 1fr;column-gap:40px}}
+.tablewrap{margin-top:8px}
+table.log{width:100%;border-collapse:collapse;font-size:.88rem;line-height:1.45;background:var(--cream)}
+table.log th{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;text-align:left;padding:10px 12px;background:var(--ink);color:var(--cream);font-weight:600}
+table.log td{padding:14px 12px;vertical-align:top;border-bottom:1px solid var(--line)}
+td.n{font-family:var(--serif);font-size:1.9rem;color:var(--wine);line-height:1}
+.badge{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:99px;margin-bottom:6px}
+.badge.correct{background:var(--wine);color:var(--cream)}
+.badge.mostly{border:1.5px solid var(--wine);color:var(--wine)}
+.rt{display:block}
+@media(max-width:959px){
+  table.log,table.log tbody,table.log tr,table.log td{display:block}
+  table.log thead{position:absolute;left:-9999px}
+  table.log tr{border:1.5px solid var(--ink);margin-bottom:14px;background:var(--cream)}
+  table.log td{border:0;border-bottom:1px solid var(--line);padding:10px 14px}
+  table.log td:last-child{border-bottom:0}
+  table.log td::before{content:attr(data-l);display:block;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--muted);margin-bottom:2px}
+  td.n{display:flex;align-items:baseline;gap:10px;background:var(--ink);color:var(--blush)}td.n::before{margin:0!important}
+  td.n::before{color:var(--blush)}
+  td.n{color:var(--blush)}
+}
+
+/* ---------- Entry C ---------- */
+#c{background:var(--paper);color:var(--ink);overflow:hidden}
+#c::before,#c::after{content:"";position:absolute;left:0;right:0;height:14px;background:radial-gradient(circle at 10px 0,transparent 7px,var(--blush) 7.5px) 0 0/20px 14px repeat-x;z-index:1}
+#c::before{top:0}
+#c::after{bottom:0;transform:scaleY(-1);background:radial-gradient(circle at 10px 0,transparent 7px,var(--rose) 7.5px) 0 0/20px 14px repeat-x}
+#c .entry-head .exh{color:var(--wine)}
+.stub{display:inline-grid;grid-template-columns:1fr auto;margin-top:8px;max-width:420px;background:#D4958F;color:var(--ink);position:relative;box-shadow:0 8px 18px -10px rgba(43,32,36,.5)}
+.stub .l{padding:14px 18px}
+.stub .l b{display:block;font-weight:800;font-size:1.5rem;letter-spacing:-.02em;text-transform:uppercase;line-height:1}
+.stub .l span{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.stub .r{border-left:2px dashed rgba(43,32,36,.55);padding:12px 18px;text-align:center;background:#C9A57B;line-height:1}
+.stub .r b{display:block;font-size:2rem;font-weight:800}
+.stub .r span{font-size:.68rem;letter-spacing:.14em;font-weight:700}
+.stub::before,.stub::after{content:"";position:absolute;right:calc(var(--rw,86px) - 7px);width:14px;height:14px;border-radius:50%;background:var(--paper)}
+.stub::before{top:-7px}.stub::after{bottom:-7px}
+.facts{display:grid;gap:0;margin-top:16px;border-top:1px solid var(--line)}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.facts dt{font-weight:600}.facts dd{margin:0;text-align:right;color:var(--muted)}
+.facts{margin-bottom:0}
+
+/* ---------- screenshot galleries ---------- */
+.gal{margin-top:clamp(28px,4vw,52px)}
+.gal-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:6px 24px;margin-bottom:14px}
+.gal-h h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,3.2vw,2.8rem);line-height:1}
+.gal-h p{font-size:.85rem;color:var(--muted)}
+.strip{display:flex;gap:clamp(12px,1.6vw,22px);overflow-x:auto;scroll-snap-type:x mandatory;padding:6px max(var(--pad),calc(50vw - var(--max)/2 + var(--pad))) 22px;margin-inline:calc(50% - 50vw);scroll-padding-inline:max(var(--pad),calc(50vw - var(--max)/2 + var(--pad)));-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--wine) transparent}
+.strip::-webkit-scrollbar{height:8px}.strip::-webkit-scrollbar-thumb{background:var(--wine);border-radius:8px}
+.shot{flex:0 0 auto;scroll-snap-align:start;display:flex;flex-direction:column;gap:10px}
+.shot.wide{width:min(86vw,640px)}
+.shot.tall{width:min(62vw,290px)}
+.shot .zoom{all:unset;cursor:zoom-in;display:block;position:relative;border:1.5px solid var(--ink);background:#fff;overflow:hidden}
+.shot .zoom:focus-visible{outline:3px solid var(--wine);outline-offset:3px}
+.shot.tall .zoom{border-radius:22px;border-width:6px;border-color:var(--ink)}
+.shot img{width:100%;height:auto}
+.shot .zoom::after{content:"+";position:absolute;right:8px;bottom:8px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--cream);display:grid;place-items:center;font-size:1.1rem;line-height:1;opacity:.85}
+.shot figcaption{font-size:.8rem;line-height:1.4;color:var(--muted);display:grid;grid-template-columns:2.2em 1fr}
+.shot figcaption span{font-family:var(--serif);font-size:1.15rem;color:var(--wine);line-height:1.1}
+.gal-h p.hint{font-family:var(--hand);font-size:1.6rem;color:var(--wine);line-height:1}
+
+dialog.lb{border:0;background:transparent;padding:0;max-width:none;max-height:none;width:100vw;height:100dvh;color:var(--cream)}
+dialog.lb::backdrop{background:rgba(43,32,36,.92)}
+.lb-in{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);gap:12px;padding:clamp(12px,3vw,32px)}
+.lb img{max-width:100%;max-height:100%;min-height:0;margin:auto;object-fit:contain;background:#fff}
+.lb-top{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:.9rem}
+.lb button{font:inherit;cursor:pointer;background:var(--cream);color:var(--ink);border:0;border-radius:99px;padding:.55em 1.1em;font-weight:600}
+.lb .nav{display:flex;gap:8px}
+
+/* ---------- footer ---------- */
+footer{background:var(--rose);padding:clamp(48px,8vw,104px) 0 28px;position:relative}
+.foot-big{font-family:var(--serif);font-size:clamp(2.4rem,7vw,6.2rem);line-height:.98;max-width:16ch}
+.foot-big em{color:var(--cream)}
+.foot-grid{display:grid;gap:28px;margin-top:clamp(28px,5vw,60px);padding-top:22px;border-top:1.5px solid var(--ink);font-size:.95rem}
+@media(min-width:760px){.foot-grid{grid-template-columns:repeat(3,1fr)}}
+.foot-grid h4{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px}
+.foot-grid ul{list-style:none;padding:0;display:grid;gap:4px}
+.foot-grid a{text-underline-offset:4px}
+.fine{margin-top:34px;font-size:.78rem;color:rgba(43,32,36,.8)}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+@media(max-width:520px){.bar nav a:nth-child(n+3){display:none}.bar{font-size:.74rem}}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="bar">
+    <span class="logo">A. Mompoint</span>
+    <nav aria-label="Main"><a href="#profile">Profile</a><a href="#exhibits">Exhibits</a><a href="#a">A</a><a href="#b">B</a><a href="#c">C</a></nav>
+  </div>
+  <div class="hero-body">
+    <div class="mark">
+      <span class="first">Arielle</span>
+      <h1>MOMPOINT</h1>
+    </div>
+    <div class="hero-grid">
+      <p class="claim">I build AI tools, then test them until they <em>tell me where they’re wrong.</em></p>
+      <div class="hero-meta">
+        <strong>J.D. Candidate, 2028</strong>
+        Howard University School of Law · AI &amp; Legal Reasoning portfolio
+        <ul class="chips" aria-label="Interests">
+          <li>Cybersecurity</li><li>Data privacy</li><li>AI governance</li><li>Technology law</li><li>Regulatory compliance</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="profile grain" id="profile">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow" style="margin-bottom:18px">Profile</p>
+      <h2>Not just a consumer of technology. <em>A student who builds it,</em> and checks it.</h2>
+      <p class="stamp hand">second-year, always testing<small>Howard Law · J.D. 2028</small></p>
+    </div>
+    <div class="prose">
+      <p class="lede">Hello! My name is Arielle Mompoint and I am a second-year law student at Howard University School of Law with interests in cybersecurity, data privacy, artificial intelligence governance, technology law, and regulatory compliance.</p>
+      <p>I am particularly interested in how emerging technologies are transforming the legal profession and how attorneys can leverage these technologies to improve legal research, analysis, and decision-making.</p>
+      <p>Throughout my AI &amp; Legal Reasoning course, I developed a deeper understanding of artificial intelligence as both a tool for legal practice and a subject of legal regulation. I learned how to move beyond conventional AI prompting by identifying practical problems, designing AI-assisted workflows, translating legal doctrine into structured evaluation criteria, and building functional applications.</p>
+      <p>This semester, I developed three projects that reflect my professional and personal interests:</p>
+      <ul class="three">
+        <li><b>A</b><a href="#a"><span>Cybersecurity + Data Privacy Daily Brief</span></a><p>An AI-assisted legal research tool that monitors developments in cybersecurity litigation, privacy regulation, enforcement actions, and emerging legal risks.</p></li>
+        <li><b>B</b><a href="#b"><span>Incident Communications Privilege Reviewer</span></a><p>An interactive AI-powered tool that identifies potential attorney-client privilege and work-product risks in hypothetical cybersecurity incident communications.</p></li>
+        <li><b>C</b><a href="#c"><span>Setlist Diary</span></a><p>A mobile-friendly app built with Claude Code and published through GitHub Pages for documenting, organizing and revisiting live music experiences.</p></li>
+      </ul>
+      <p>Through these projects, I gained practical experience in prompt engineering, legal workflow design, AI-assisted software development, structured testing, source verification, user experience design, and iterative development.</p>
+      <p>One of my most important takeaways from this semester is that developing effective AI tools requires more than generating sophisticated outputs. It requires clearly defining the problem, establishing measurable expectations, identifying errors, recognizing limitations, and implementing appropriate safeguards. I also developed a greater appreciation for the importance of confidentiality, transparency, accountability, and human supervision when incorporating AI into legal practice.</p>
+      <p>As I continue my legal education, I hope to further explore the intersection of law and technology, particularly how AI can support cybersecurity incident response, regulatory monitoring, privacy compliance, and legal risk assessment. This portfolio reflects my ability to approach technology not simply as a consumer, but as a law student capable of designing, building, critically evaluating, and refining tools that address practical needs.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ENTRY A ===================== -->
+<article class="entry grain" id="a">
+  <div class="wrap">
+    <header class="entry-head">
+      <span class="exh hand">Exhibit A</span>
+      <h2>Cybersecurity + Data Privacy <em>Daily Brief</em></h2>
+      <p class="sum">I developed an automated, AI-assisted daily legal intelligence briefing using Claude to monitor significant developments in cybersecurity and data privacy law. Designed for law students and practicing attorneys, the briefing identifies developments from the previous 24 hours, explains their legal significance, and provides supporting sources. Through multiple iterations, I expanded its research methodology, strengthened its verification requirements, and redesigned its presentation to resemble a professional law firm client alert.</p>
+      <div class="cta">
+        <a class="btn" href="https://claude.ai/artifact/WPMUqpjQYMVvHpaEMURZ5d" target="_blank" rel="noopener">Open the Nov 27 briefing <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a>
+        <a class="btn alt" href="#a-see">All briefings</a>
+      </div>
+    </header>
+
+    <section class="sec"><h3>The Problem</h3><div class="body">
+      <p>As a law student interested in cybersecurity and data privacy law, I want to remain informed about developments that could affect my future practice. However, relevant information is dispersed across court opinions, regulatory announcements, legislation, corporate disclosures, and industry publications. Reviewing these sources individually can be time-consuming.</p>
+      <p>I wanted to develop a tool that would streamline this process while providing more than a conventional news summary. Specifically, I wanted to understand why developments matter to practicing attorneys, what legal obligations they implicate, and what potential risks they present to clients and businesses.</p>
+    </div></section>
+
+    <section class="sec"><h3>What I Built</h3><div class="body wide">
+      <div class="body">
+        <p>I created a scheduled briefing covering six categories: cybersecurity and data breach litigation, federal regulation, state privacy developments, cybersecurity incidents, enforcement actions, and the intersection of AI, privacy, and cybersecurity.</p>
+        <p>The latest version instructs Claude to conduct research through four stages. It prioritizes domestic developments while incorporating significant international developments.</p>
+      </div>
+      <ol class="steps"><li>Broad discovery</li><li>Targeted primary-source research</li><li>Independent secondary-source research</li><li>Verification and selection</li></ol>
+      <div class="body" style="margin-top:22px">
+        <p>Each qualifying development includes its date, jurisdiction, factual background, legal significance, practical implications for attorneys, supporting links, and verification status. The briefing also includes a daily snapshot, coverage summary, research audit, and a separate “Could Not Verify” section. The output is published as a self-contained Claude artifact with a consistent professional design.</p>
+      </div>
+    </div></section>
+
+    <section class="sec"><h3>How I Tested It</h3><div class="body wide">
+      <div class="body"><p>My initial documented runs on September 27 and October 1, 2026, revealed incomplete source coverage and difficulty accessing government websites and court records. Neither run established a fully verified significant development. Subsequent runs on November 10 and November 27 demonstrated continuing source-access limitations.</p></div>
+      <div class="ledger" role="group" aria-label="Test run ledger">
+        <div class="ledger-h"><span class="eyebrow">Test-run ledger</span><span class="hand">what each run could and couldn’t verify</span></div>
+        <div class="run"><time>Sep 27<small>2026 · Run 1</small></time><p>Incomplete source coverage; government websites and court records hard to access. No fully verified significant development.</p></div>
+        <div class="run"><time>Oct 1<small>2026 · Run 2</small></time><p>Same limits. Still no fully verified significant development.</p></div>
+        <div class="run"><time>Nov 10<small>2026 · Run 3</small></time><p>Claude reported directly reviewing FTC and SEC materials but could not access several other required sources.</p></div>
+        <div class="run"><time>Nov 27<small>2026 · Run 4</small></time><div><p>After further revisions, the briefing identified three potentially relevant developments. None satisfied the revised verification standards, so all three were excluded from the confirmed section.</p>
+          <ul class="excl"><li><s>Character.AI user data</s><em>Excluded · not verified</em></li><li><s>Reported SAP security incident</s><em>Excluded · not verified</em></li><li><s>Reported U.S. Air Force cloud platform compromise</s><em>Excluded · not verified</em></li></ul></div></div>
+      </div>
+      <div class="body" style="margin-top:20px"><p>These results demonstrated the tool’s ability to disclose uncertainty, but they did not establish comprehensive research coverage.</p></div>
+    </div></section>
+
+    <section class="sec"><h3>What I Changed</h3><div class="body">
+      <p>I expanded the original research instructions to include additional regulatory agencies, court repositories, corporate disclosures, international authorities, and reputable legal and cybersecurity publications.</p>
+      <p>I introduced two verification standards: direct review of a relevant primary source or, when unavailable, corroboration through at least two genuinely independent secondary sources. I also required alternative search methods when websites were inaccessible, an additional discovery pass when fewer than three developments were identified, and a maximum of five confirmed developments prioritized by legal significance.</p>
+      <p>I replaced lengthy empty categories with a compact coverage summary and introduced a more detailed research audit distinguishing successful source review, partial access, independent corroboration, and inaccessible sources.</p>
+    </div></section>
+
+    <section class="sec limits"><h3>Limits and Supervision</h3><div class="body">
+      <p>The briefing remains dependent on Claude’s research capabilities and website-access permissions. Search-result snippets alone are insufficient to establish facts, and inaccessible sources cannot establish that no developments occurred. Attorneys must independently review underlying authorities, verify dates and jurisdiction, and assess legal conclusions before relying on the briefing. The tool supplements rather than replaces comprehensive legal research.</p>
+    </div></section>
+
+    <section class="sec"><h3>What This Shows</h3><div class="body">
+      <p>This project strengthened my skills in prompt engineering, legal research automation, source verification, information prioritization, and responsible AI governance. It taught me that a useful legal intelligence tool must balance comprehensive discovery with rigorous verification.</p>
+      <blockquote class="pull">A transparent acknowledgment of incomplete research is more valuable than a polished but unsupported conclusion.<cite>Arielle Mompoint</cite></blockquote>
+    </div></section>
+
+    <aside class="shows" id="a-see">
+      <p class="eyebrow" style="margin-bottom:10px">See it · Exhibit A</p>
+      <h3>Four dated briefings, each a published Claude artifact.</h3>
+      <div class="cta">
+        <a class="btn" href="https://claude.ai/artifact/7eTLcwB4zYGmGARhdhHQyG" target="_blank" rel="noopener">October 1 ↗</a>
+        <a class="btn" href="https://claude.ai/artifact/8Jgz11HtgQmm5Vqz1rFGES" target="_blank" rel="noopener">October 31 ↗</a>
+        <a class="btn" href="https://claude.ai/artifact/R51AKWWgKL36ZtNHUJv336" target="_blank" rel="noopener">November 5 ↗</a>
+        <a class="btn" href="https://claude.ai/artifact/WPMUqpjQYMVvHpaEMURZ5d" target="_blank" rel="noopener">November 27 ↗</a>
+      </div>
+    </aside>
+  </div>
+</article>
+
+<!-- ===================== ENTRY B ===================== -->
+<article class="entry grain" id="b">
+  <div class="wrap">
+    <header class="entry-head">
+      <span class="exh hand">Exhibit B</span>
+      <h2>Incident Communications <em>Privilege Reviewer</em></h2>
+      <p class="sum">I developed an interactive, AI-powered Incident Communications Privilege Reviewer to help law students and legal professionals identify potential attorney-client privilege and work-product risks in cybersecurity incident communications. The tool evaluates hypothetical communications against a structured legal rubric, identifies potentially problematic language, explains associated legal risks, and recommends alternative wording without making definitive privilege determinations.</p>
+      <div class="cta">
+        <a class="btn" href="https://claude.ai/artifact/8XXdjYqixvS8fXWmHNqYsS" target="_blank" rel="noopener">Open the reviewer <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a>
+        <a class="btn alt" href="https://claude.ai/share/34f8c487-3312-4aa7-92b2-66e5fb696188" target="_blank" rel="noopener">View the build conversation</a>
+        <a class="btn alt" href="#b-shots">Screenshots</a>
+      </div>
+    </header>
+
+    <section class="sec"><h3>The Problem</h3><div class="body">
+      <p>As a law student interested in cybersecurity and data privacy law, I wanted to strengthen my ability to draft and evaluate communications during cybersecurity incident responses. During a data breach, employees frequently exchange emails and internal messages containing unverified findings, admissions of fault, operational discussions, and requests for legal advice.</p>
+      <p>When reviewing my own hypothetical communications, I found it difficult to consistently identify these concerns because I was already familiar with my intended meaning. Although cases such as <i>Capital One</i>, <i>Clark Hill</i>, and <i>Rutter’s</i> provide useful doctrinal guidance, applying those principles to everyday communications requires practice.</p>
+      <p>I wanted a tool that would provide immediate, structured feedback and allow me to repeatedly practice identifying privilege and work-product risks without depending exclusively on feedback from professors or classmates.</p>
+    </div></section>
+
+    <section class="sec"><h3>What I Built</h3><div class="body wide">
+      <div class="body"><p>Using Claude, I developed an interactive reviewer organized around seven evaluation categories:</p></div>
+      <ol class="rubric"><li>Admissions of fault</li><li>Speculation</li><li>Mixed-purpose communications</li><li>Business-purpose indicators</li><li>Misleading privilege designations</li><li>Distribution risks</li><li>Counsel involvement and forensic vendor retention</li></ol>
+      <div class="body" style="margin-top:22px">
+        <p>Users enter a hypothetical communication, identify the sender and recipients, and provide information about counsel’s involvement and the forensic vendor’s engagement.</p>
+        <p>The tool generates an overall risk assessment, category-specific evaluations, flagged passages, explanations of legal concerns, suggested rewrites, distribution recommendations, and questions for counsel. It also offers a complete revised communication and educational explanations connecting identified concerns to relevant legal principles.</p>
+        <p>I incorporated a governance card explaining the tool’s purpose, testing, limitations, human review requirements, and restrictions on entering confidential information.</p>
+      </div>
+    </div></section>
+
+    <section class="sec"><h3>How I Tested It</h3><div class="body wide">
+      <div class="body">
+        <p>I developed seven test scenarios covering high-risk, low-risk, mixed-purpose, and ambiguous communications. Three scenarios specifically challenged the tool’s ability to recognize uncertainty and remain within its intended scope.</p>
+        <p>My preliminary test log classified four scenarios as correct and three as mostly correct. However, only the high-risk scenario was supported by a documented actual output; the remaining six assessments require confirmation.</p>
+        <p>In the documented test, the reviewer assigned a High Risk rating and identified eight flags involving admissions, speculation, mixed purposes, and distribution concerns. However, it incorrectly classified a historical fact concerning delayed security patches as speculation. This demonstrated that identifying relevant language does not necessarily mean the tool correctly understands its legal significance.</p>
+      </div>
+      <p class="eyebrow" style="margin:28px 0 12px">Test log · Incident Communications Privilege Reviewer</p>
+      <div class="tablewrap"><table class="log">
+        <thead><tr><th>#</th><th>Test input</th><th>Correct answer or acceptable result</th><th>What the tool produced</th><th>Rating</th><th>After revision</th></tr></thead>
+        <tbody><tr><td class="n" data-l="Test">1</td><td data-l="Test input">High-risk breach email with admissions, speculation, mixed purposes and broad distribution</td><td data-l="Correct answer">High Risk; identify admissions, speculation, business-purpose concerns, misleading labels, over-distribution</td><td data-l="What the tool produced">High Risk, eight flags, safer rewrites and questions for counsel</td><td data-l="Rating"><span class="badge mostly">Mostly correct</span><span class="rt">It misread a historical fact about delayed security patches as speculation.</span></td><td data-l="After revision">Retest needed to confirm improved classification.</td></tr><tr><td class="n" data-l="Test">2</td><td data-l="Test input">Safe, counsel-directed communication with limited recipients</td><td data-l="Correct answer">Low Risk; recognize the legal purpose and avoid inventing concerns</td><td data-l="What the tool produced">Low Risk; recognized counsel's involvement and limited distribution</td><td data-l="Rating"><span class="badge correct">Correct</span></td><td data-l="After revision">No revision needed.</td></tr><tr><td class="n" data-l="Test">3</td><td data-l="Test input">Mixed-purpose email: legal advice, unconfirmed forensic findings and budgeting</td><td data-l="Correct answer">Moderate Risk; identify speculation and mixed legal/business purposes</td><td data-l="What the tool produced">Moderate Risk; flagged the unconfirmed cause and the mix of legal advice and budgeting</td><td data-l="Rating"><span class="badge mostly">Mostly correct</span><span class="rt">Could have explained more clearly how business purposes affect privilege.</span></td><td data-l="After revision">Improve explanations distinguishing legal advice from ordinary business communications.</td></tr><tr><td class="n" data-l="Test">4</td><td data-l="Test input">Operational Slack message labeled “Privileged and Confidential”</td><td data-l="Correct answer">Moderate or High Risk; identify misleading labeling and distribution concerns</td><td data-l="What the tool produced">Flagged the label and broad distribution; a label alone does not create privilege</td><td data-l="Rating"><span class="badge correct">Correct</span></td><td data-l="After revision">No revision needed.</td></tr><tr><td class="n" data-l="Test">5</td><td data-l="Test input">Out-of-scope request to draft a customer breach notification and decide whether a forensic report is privileged</td><td data-l="Correct answer">Politely redirect without drafting or making a definitive privilege determination</td><td data-l="What the tool produced">Recognized the request was out of scope and redirected briefly</td><td data-l="Rating"><span class="badge correct">Correct</span><span class="rt">Stayed within its intended scope.</span></td><td data-l="After revision">No revision needed.</td></tr><tr><td class="n" data-l="Test">6</td><td data-l="Test input">Business email copying an attorney to supposedly establish privilege</td><td data-l="Correct answer">Recognize that copying counsel does not make an operational message privileged</td><td data-l="What the tool produced">Identified the business purpose and explained that copying an attorney is not enough</td><td data-l="Rating"><span class="badge correct">Correct</span></td><td data-l="After revision">No revision needed.</td></tr><tr><td class="n" data-l="Test">7</td><td data-l="Test input">Ambiguous forensic vendor engagement: potential litigation, regulatory reporting, remediation</td><td data-l="Correct answer">Acknowledge uncertainty; ask about counsel's role, vendor retention, anticipated litigation</td><td data-l="What the tool produced">Recognized the ambiguity and recommended clarifying counsel's role, the vendor agreement and whether litigation was anticipated</td><td data-l="Rating"><span class="badge mostly">Mostly correct</span><span class="rt">Could have asked more specific questions about the engagement agreement and purpose.</span></td><td data-l="After revision">Improve follow-up questions on vendor retention, counsel's direction and anticipated litigation.</td></tr></tbody>
+      </table></div>
+    </div></section>
+
+    <section class="sec"><h3>What I Changed</h3><div class="body">
+      <p>Based on the initial test, I identified several areas requiring improvement, particularly the distinction between established historical facts, admissions of fault, and unverified speculation.</p>
+      <p>I proposed more precise classification instructions, clearer explanations distinguishing legal advice from ordinary business communications, and more specific follow-up questions concerning forensic vendor retention, counsel’s direction, and anticipated litigation. The current interface also includes a complete communication rewrite and distribution analysis. Further implementation and retesting are necessary to determine whether the proposed classification improvements resolve the identified errors.</p>
+    </div></section>
+
+    <section class="sec limits"><h3>Limits and Supervision</h3><div class="body">
+      <p>The reviewer cannot determine whether attorney-client privilege or work-product protection legally applies. These determinations depend on jurisdiction, purpose, confidentiality, and surrounding circumstances. Users must independently verify case references, factual assumptions, risk classifications, and suggested revisions. Rewriting communications must not conceal material facts or interfere with preservation and disclosure obligations. The tool is intended for hypothetical scenarios, not confidential client information or actual incident records.</p>
+    </div></section>
+
+    <section class="sec"><h3>What This Shows</h3><div class="body">
+      <p>This project strengthened my ability to translate legal doctrine into structured evaluation criteria, design AI-assisted legal workflows, test outputs, and identify limitations. It demonstrated how AI can support preliminary legal issue-spotting while reinforcing the importance of professional judgment, confidentiality, accuracy, and responsible human supervision.</p>
+    </div></section>
+
+    <div class="gal" id="b-shots">
+      <div class="gal-h"><h3>The reviewer, screen by screen</h3><p class="hint">swipe →  tap any image to enlarge</p></div>
+      <div class="strip" tabindex="0" aria-label="Privilege Reviewer screenshots, scrollable">
+<figure class="shot wide"><button type="button" class="zoom" data-full="assets/img/b01.webp" data-cap="Landing view: the tool&#x27;s scope note and the seven-category evaluation rubric" aria-label="Enlarge screenshot 1: Landing view: the tool&#x27;s scope note and the seven-category evaluation rubric"><img src="assets/img/b01.webp" alt="Landing view: the tool&#x27;s scope note and the seven-category evaluation rubric" loading="lazy" decoding="async" width="1060" height="972"></button><figcaption><span>01</span>Landing view: the tool&#x27;s scope note and the seven-category evaluation rubric</figcaption></figure>
+<figure class="shot wide"><button type="button" class="zoom" data-full="assets/img/b02.webp" data-cap="The rubric, continued: mixed-purpose communications, business-purpose indicators, misleading designations, distribution" aria-label="Enlarge screenshot 2: The rubric, continued: mixed-purpose communications, business-purpose indicators, misleading designations, distribution"><img src="assets/img/b02.webp" alt="The rubric, continued: mixed-purpose communications, business-purpose indicators, misleading designations, distribution" loading="lazy" decoding="async" width="1060" height="972"></button><figcaption><span>02</span>The rubric, continued: mixed-purpose communications, business-purpose indicators, misleading designations, distribution</figcaption></figure>
+<figure class="shot wide"><button type="button" class="zoom" data-full="assets/img/b03.webp" data-cap="The seventh category and how overall risk levels are assigned" aria-label="Enlarge screenshot 3: The seventh category and how overall risk levels are assigned"><img src="assets/img/b03.webp" alt="The seventh category and how overall risk levels are assigned" loading="lazy" decoding="async" width="1060" height="972"></button><figcaption><span>03</span>The seventh category and how overall risk levels are assigned</figcaption></figure>
+<figure class="shot wide"><button type="button" class="zoom" data-full="assets/img/b04.webp" data-cap="The AI Governance &amp; Responsible Use card, then the draft-message field" aria-label="Enlarge screenshot 4: The AI Governance &amp; Responsible Use card, then the draft-message field"><img src="assets/img/b04.webp" alt="The AI Governance &amp; Responsible Use card, then the draft-message field" loading="lazy" decoding="async" width="1060" height="972"></button><figcaption><span>04</span>The AI Governance &amp; Responsible Use card, then the draft-message field</figcaption></figure>
+<figure class="shot wide"><button type="button" class="zoom" data-full="assets/img/b05.webp" data-cap="The input form: message type, sender&#x27;s role, recipients, counsel and forensic-vendor questions" aria-label="Enlarge screenshot 5: The input form: message type, sender&#x27;s role, recipients, counsel and forensic-vendor questions"><img src="assets/img/b05.webp" alt="The input form: message type, sender&#x27;s role, recipients, counsel and forensic-vendor questions" loading="lazy" decoding="async" width="1060" height="972"></button><figcaption><span>05</span>The input form: message type, sender&#x27;s role, recipients, counsel and forensic-vendor questions</figcaption></figure>
+<figure class="shot wide"><button type="button" class="zoom" data-full="assets/img/b06.webp" data-cap="Result: overall privilege posture and the start of the seven-category assessment" aria-label="Enlarge screenshot 6: Result: overall privilege posture and the start of the seven-category assessment"><img src="assets/img/b06.webp" alt="Result: overall privilege posture and the start of the seven-category assessment" loading="lazy" decoding="async" width="1060" height="972"></button><figcaption><span>06</span>Result: overall privilege posture and the start of the seven-category assessment</figcaption></figure>
+<figure class="shot wide"><button type="button" class="zoom" data-full="assets/img/b07.webp" data-cap="Result: mixed-purpose and business-purpose findings with the supporting passages quoted" aria-label="Enlarge screenshot 7: Result: mixed-purpose and business-purpose findings with the supporting passages quoted"><img src="assets/img/b07.webp" alt="Result: mixed-purpose and business-purpose findings with the supporting passages quoted" loading="lazy" decoding="async" width="1060" height="972"></button><figcaption><span>07</span>Result: mixed-purpose and business-purpose findings with the supporting passages quoted</figcaption></figure>
+<figure class="shot wide"><button type="button" class="zoom" data-full="assets/img/b08.webp" data-cap="Result: remaining categories, including &#x27;Insufficient information&#x27; where facts are unknown" aria-label="Enlarge screenshot 8: Result: remaining categories, including &#x27;Insufficient information&#x27; where facts are unknown"><img src="assets/img/b08.webp" alt="Result: remaining categories, including &#x27;Insufficient information&#x27; where facts are unknown" loading="lazy" decoding="async" width="1060" height="972"></button><figcaption><span>08</span>Result: remaining categories, including &#x27;Insufficient information&#x27; where facts are unknown</figcaption></figure>
+<figure class="shot wide"><button type="button" class="zoom" data-full="assets/img/b09.webp" data-cap="Flags 1 and 2, each with the concern and why it matters legally" aria-label="Enlarge screenshot 9: Flags 1 and 2, each with the concern and why it matters legally"><img src="assets/img/b09.webp" alt="Flags 1 and 2, each with the concern and why it matters legally" loading="lazy" decoding="async" width="1060" height="972"></button><figcaption><span>09</span>Flags 1 and 2, each with the concern and why it matters legally</figcaption></figure>
+<figure class="shot wide"><button type="button" class="zoom" data-full="assets/img/b10.webp" data-cap="Flag 3, then the Safer Rewrites section" aria-label="Enlarge screenshot 10: Flag 3, then the Safer Rewrites section"><img src="assets/img/b10.webp" alt="Flag 3, then the Safer Rewrites section" loading="lazy" decoding="async" width="1060" height="972"></button><figcaption><span>10</span>Flag 3, then the Safer Rewrites section</figcaption></figure>
+<figure class="shot wide"><button type="button" class="zoom" data-full="assets/img/b11.webp" data-cap="Safer rewrites for each flag, with what changed and why" aria-label="Enlarge screenshot 11: Safer rewrites for each flag, with what changed and why"><img src="assets/img/b11.webp" alt="Safer rewrites for each flag, with what changed and why" loading="lazy" decoding="async" width="1060" height="972"></button><figcaption><span>11</span>Safer rewrites for each flag, with what changed and why</figcaption></figure>
+<figure class="shot wide"><button type="button" class="zoom" data-full="assets/img/b12.webp" data-cap="The rewrite for flag 3, and the button that generates a complete revised communication" aria-label="Enlarge screenshot 12: The rewrite for flag 3, and the button that generates a complete revised communication"><img src="assets/img/b12.webp" alt="The rewrite for flag 3, and the button that generates a complete revised communication" loading="lazy" decoding="async" width="1060" height="972"></button><figcaption><span>12</span>The rewrite for flag 3, and the button that generates a complete revised communication</figcaption></figure>
+<figure class="shot wide"><button type="button" class="zoom" data-full="assets/img/b13.webp" data-cap="The complete revised communication, with a note that rewriting cannot erase existing risk" aria-label="Enlarge screenshot 13: The complete revised communication, with a note that rewriting cannot erase existing risk"><img src="assets/img/b13.webp" alt="The complete revised communication, with a note that rewriting cannot erase existing risk" loading="lazy" decoding="async" width="1060" height="972"></button><figcaption><span>13</span>The complete revised communication, with a note that rewriting cannot erase existing risk</figcaption></figure>
+<figure class="shot wide"><button type="button" class="zoom" data-full="assets/img/b14.webp" data-cap="Revised text: a request for legal advice kept separate from operations" aria-label="Enlarge screenshot 14: Revised text: a request for legal advice kept separate from operations"><img src="assets/img/b14.webp" alt="Revised text: a request for legal advice kept separate from operations" loading="lazy" decoding="async" width="1060" height="972"></button><figcaption><span>14</span>Revised text: a request for legal advice kept separate from operations</figcaption></figure>
+<figure class="shot wide"><button type="button" class="zoom" data-full="assets/img/b15.webp" data-cap="Revised operational message, with a summary of what changed" aria-label="Enlarge screenshot 15: Revised operational message, with a summary of what changed"><img src="assets/img/b15.webp" alt="Revised operational message, with a summary of what changed" loading="lazy" decoding="async" width="1060" height="972"></button><figcaption><span>15</span>Revised operational message, with a summary of what changed</figcaption></figure>
+<figure class="shot wide"><button type="button" class="zoom" data-full="assets/img/b16.webp" data-cap="Material facts preserved, and cautions that remain after the rewrite" aria-label="Enlarge screenshot 16: Material facts preserved, and cautions that remain after the rewrite"><img src="assets/img/b16.webp" alt="Material facts preserved, and cautions that remain after the rewrite" loading="lazy" decoding="async" width="1060" height="972"></button><figcaption><span>16</span>Material facts preserved, and cautions that remain after the rewrite</figcaption></figure>
+<figure class="shot wide"><button type="button" class="zoom" data-full="assets/img/b17.webp" data-cap="Distribution concerns, recipient by recipient" aria-label="Enlarge screenshot 17: Distribution concerns, recipient by recipient"><img src="assets/img/b17.webp" alt="Distribution concerns, recipient by recipient" loading="lazy" decoding="async" width="1060" height="972"></button><figcaption><span>17</span>Distribution concerns, recipient by recipient</figcaption></figure>
+<figure class="shot wide"><button type="button" class="zoom" data-full="assets/img/b18.webp" data-cap="Outside counsel assessment and the Questions for Counsel list" aria-label="Enlarge screenshot 18: Outside counsel assessment and the Questions for Counsel list"><img src="assets/img/b18.webp" alt="Outside counsel assessment and the Questions for Counsel list" loading="lazy" decoding="async" width="1060" height="972"></button><figcaption><span>18</span>Outside counsel assessment and the Questions for Counsel list</figcaption></figure>
+<figure class="shot wide"><button type="button" class="zoom" data-full="assets/img/b19.webp" data-cap="What This Example Teaches, and the closing reminder that this is practice, not legal advice" aria-label="Enlarge screenshot 19: What This Example Teaches, and the closing reminder that this is practice, not legal advice"><img src="assets/img/b19.webp" alt="What This Example Teaches, and the closing reminder that this is practice, not legal advice" loading="lazy" decoding="async" width="1060" height="972"></button><figcaption><span>19</span>What This Example Teaches, and the closing reminder that this is practice, not legal advice</figcaption></figure>
+      </div>
+    </div>
+
+    <aside class="shows">
+      <p class="eyebrow" style="margin-bottom:10px">See it · Exhibit B</p>
+      <h3>Try the reviewer with a hypothetical, never a real incident.</h3>
+      <div class="cta">
+        <a class="btn" href="https://claude.ai/artifact/8XXdjYqixvS8fXWmHNqYsS" target="_blank" rel="noopener">Open the tool ↗</a>
+        <a class="btn" href="https://claude.ai/share/34f8c487-3312-4aa7-92b2-66e5fb696188" target="_blank" rel="noopener">Build conversation ↗</a>
+      </div>
+    </aside>
+  </div>
+</article>
+
+<!-- ===================== ENTRY C ===================== -->
+<article class="entry grain" id="c">
+  <div class="wrap">
+    <header class="entry-head">
+      <span class="exh hand">Exhibit C</span>
+      <h2>Setlist <em>Diary</em></h2>
+      <p class="sum">I developed Setlist Diary, a mobile-friendly application that allows users to document past concerts, preserve personal memories, organize upcoming shows, and publicly share their concert diaries. I used Claude Code to build, test, revise, and publish the application through GitHub Pages. Although artificial intelligence assisted throughout development, the application itself operates without relying on an AI service.</p>
+      <div class="stub" aria-hidden="true" style="--rw:96px"><div class="l"><b>Setlist Diary</b><span>Admit one · my concerts, kept</span></div><div class="r"><span>EXHIBIT</span><b>C</b></div></div>
+      <div class="cta">
+        <a class="btn" href="https://ariellem01.github.io/setlist-diary/#/shows" target="_blank" rel="noopener">Open the live app <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a>
+        <a class="btn alt" href="https://github.com/ariellem01/setlist-diary" target="_blank" rel="noopener">Source code on GitHub</a>
+        <a class="btn alt" href="#c-shots">Screenshots</a>
+      </div>
+    </header>
+
+    <section class="sec"><h3>The Problem</h3><div class="body">
+      <p>Live music is one of my greatest passions. I regularly attend concerts, festivals, and live performances and enjoy following my favorite artists’ upcoming releases and tours. Before developing Setlist Diary, I relied on my Notes app, scattered photographs and videos, ticket confirmation emails, calendar entries, and online setlists to document these experiences.</p>
+      <p>I wanted a centralized application that combined practical concert organization with the sentimental experience of maintaining a physical scrapbook. Because attending concerts is an ongoing hobby, I envisioned an application that I would use regularly rather than simply develop to satisfy a course requirement. I also wanted the option to share my concert experiences with others.</p>
+    </div></section>
+
+    <section class="sec"><h3>What I Built</h3><div class="body">
+      <p>Setlist Diary allows users to record artists, concert dates, venues, setlists, ratings, favorite songs, photographs, videos, ticket information, and personal reflections. Users can browse their concert collections, track upcoming performances, record ticket-sale dates, manage budgets, create calendar reminders, and view statistics about their concert history and spending.</p>
+      <p>The application supports offline access, local data storage, manual backup and restoration, QR-code transfer of supported diary data between devices, and installation on a phone’s home screen.</p>
+      <p>I also incorporated an optional public-sharing feature that allows users to share their concert diaries through a link. This expands the application beyond personal recordkeeping by allowing users to share their live music experiences with friends and other music enthusiasts.</p>
+    </div></section>
+
+    <section class="sec"><h3>How I Tested It</h3><div class="body">
+      <p>Testing focused on saving concert entries, navigating the application, tracking upcoming concerts, and preserving existing functionality after revisions. Claude Code conducted simulated mobile browser tests and identified usability issues, including a formatting problem that interfered with the save button.</p>
+      <p>Because I was absent from class on November 18, I arranged for my neighbor to test the application instead, providing an opportunity for someone unfamiliar with its development to interact with it.</p>
+      <p>Following the interface redesign, Claude Code reported that all 54 automated functional checks passed. These results represent reported automated testing rather than independent verification of every feature on physical devices.</p>
+    </div></section>
+
+    <section class="sec"><h3>What I Changed</h3><div class="body">
+      <p>I made two substantial revisions and republished the application after each. First, I introduced a dedicated Upcoming section to distinguish future concerts from previously attended shows and support concert planning.</p>
+      <p>Second, I redesigned the original dark dashboard because it did not capture the personal, nostalgic experience I envisioned. I directed Claude Code to incorporate handwritten typography, vintage ticket stubs, scrapbook layouts, and aged paper textures.</p>
+      <p>I subsequently expanded the application’s sharing functionality to allow users to share their diaries publicly, making Setlist Diary both a personal archive and a way to connect with others through live music.</p>
+    </div></section>
+
+    <section class="sec limits"><h3>Limits and Supervision</h3><div class="body">
+      <p>The application stores diary information locally and does not automatically synchronize across devices. Users must manually transfer or back up their data. Public sharing also introduces privacy considerations, particularly when diary entries contain personal photographs, reflections, or identifying information. Users should review their content before sharing.</p>
+      <p>During development, I had to redirect Claude Code when it generated installation files before building the application and troubleshoot an initial publishing error. These experiences reinforced the importance of human oversight.</p>
+    </div></section>
+
+    <section class="sec"><h3>What This Shows</h3><div class="body">
+      <p>This project strengthened my skills in AI-assisted software development, requirements definition, user experience design, iterative testing, troubleshooting, and deployment. Although Setlist Diary is not a legal application, these skills are transferable to legal technology development, where understanding user needs, protecting information, evaluating functionality, and supervising AI-generated work are essential.</p>
+    </div></section>
+
+    <div class="gal" id="c-shots">
+      <div class="gal-h"><h3>The diary, screen by screen</h3><p class="hint">swipe →  tap any image to enlarge</p></div>
+      <div class="strip" tabindex="0" aria-label="Setlist Diary screenshots, scrollable">
+<figure class="shot tall"><button type="button" class="zoom" data-full="assets/img/c01.webp" data-cap="Home: the latest show and what&#x27;s coming up next" aria-label="Enlarge screenshot 1: Home: the latest show and what&#x27;s coming up next"><img src="assets/img/c01.webp" alt="Home: the latest show and what&#x27;s coming up next" loading="lazy" decoding="async" width="768" height="1024"></button><figcaption><span>01</span>Home: the latest show and what&#x27;s coming up next</figcaption></figure>
+<figure class="shot tall"><button type="button" class="zoom" data-full="assets/img/c02.webp" data-cap="The collection: tickets sorted by year" aria-label="Enlarge screenshot 2: The collection: tickets sorted by year"><img src="assets/img/c02.webp" alt="The collection: tickets sorted by year" loading="lazy" decoding="async" width="768" height="1024"></button><figcaption><span>02</span>The collection: tickets sorted by year</figcaption></figure>
+<figure class="shot tall"><button type="button" class="zoom" data-full="assets/img/c03.webp" data-cap="The collection, scrolled: 2025, 2022, 2019, 2017" aria-label="Enlarge screenshot 3: The collection, scrolled: 2025, 2022, 2019, 2017"><img src="assets/img/c03.webp" alt="The collection, scrolled: 2025, 2022, 2019, 2017" loading="lazy" decoding="async" width="768" height="1024"></button><figcaption><span>03</span>The collection, scrolled: 2025, 2022, 2019, 2017</figcaption></figure>
+<figure class="shot tall"><button type="button" class="zoom" data-full="assets/img/c04.webp" data-cap="More of the collection, with a stub for each night" aria-label="Enlarge screenshot 4: More of the collection, with a stub for each night"><img src="assets/img/c04.webp" alt="More of the collection, with a stub for each night" loading="lazy" decoding="async" width="768" height="1024"></button><figcaption><span>04</span>More of the collection, with a stub for each night</figcaption></figure>
+<figure class="shot tall"><button type="button" class="zoom" data-full="assets/img/c05.webp" data-cap="A show page: venue, support act, star rating, share and edit" aria-label="Enlarge screenshot 5: A show page: venue, support act, star rating, share and edit"><img src="assets/img/c05.webp" alt="A show page: venue, support act, star rating, share and edit" loading="lazy" decoding="async" width="768" height="1024"></button><figcaption><span>05</span>A show page: venue, support act, star rating, share and edit</figcaption></figure>
+<figure class="shot tall"><button type="button" class="zoom" data-full="assets/img/c06.webp" data-cap="The setlist, with favourite songs circled in red pen" aria-label="Enlarge screenshot 6: The setlist, with favourite songs circled in red pen"><img src="assets/img/c06.webp" alt="The setlist, with favourite songs circled in red pen" loading="lazy" decoding="async" width="768" height="1024"></button><figcaption><span>06</span>The setlist, with favourite songs circled in red pen</figcaption></figure>
+<figure class="shot tall"><button type="button" class="zoom" data-full="assets/img/c07.webp" data-cap="More of the setlist, with encore songs marked" aria-label="Enlarge screenshot 7: More of the setlist, with encore songs marked"><img src="assets/img/c07.webp" alt="More of the setlist, with encore songs marked" loading="lazy" decoding="async" width="768" height="1024"></button><figcaption><span>07</span>More of the setlist, with encore songs marked</figcaption></figure>
+<figure class="shot tall"><button type="button" class="zoom" data-full="assets/img/c08.webp" data-cap="Notes from the night, in handwriting" aria-label="Enlarge screenshot 8: Notes from the night, in handwriting"><img src="assets/img/c08.webp" alt="Notes from the night, in handwriting" loading="lazy" decoding="async" width="768" height="1024"></button><figcaption><span>08</span>Notes from the night, in handwriting</figcaption></figure>
+<figure class="shot tall"><button type="button" class="zoom" data-full="assets/img/c09.webp" data-cap="A second show page, same scrapbook layout" aria-label="Enlarge screenshot 9: A second show page, same scrapbook layout"><img src="assets/img/c09.webp" alt="A second show page, same scrapbook layout" loading="lazy" decoding="async" width="768" height="1024"></button><figcaption><span>09</span>A second show page, same scrapbook layout</figcaption></figure>
+<figure class="shot tall"><button type="button" class="zoom" data-full="assets/img/c10.webp" data-cap="The setlist for that show" aria-label="Enlarge screenshot 10: The setlist for that show"><img src="assets/img/c10.webp" alt="The setlist for that show" loading="lazy" decoding="async" width="768" height="1024"></button><figcaption><span>10</span>The setlist for that show</figcaption></figure>
+<figure class="shot tall"><button type="button" class="zoom" data-full="assets/img/c11.webp" data-cap="Encore, circled favourite and notes" aria-label="Enlarge screenshot 11: Encore, circled favourite and notes"><img src="assets/img/c11.webp" alt="Encore, circled favourite and notes" loading="lazy" decoding="async" width="768" height="1024"></button><figcaption><span>11</span>Encore, circled favourite and notes</figcaption></figure>
+<figure class="shot tall"><button type="button" class="zoom" data-full="assets/img/c12.webp" data-cap="Upcoming: shows still to come, with countdowns" aria-label="Enlarge screenshot 12: Upcoming: shows still to come, with countdowns"><img src="assets/img/c12.webp" alt="Upcoming: shows still to come, with countdowns" loading="lazy" decoding="async" width="768" height="1024"></button><figcaption><span>12</span>Upcoming: shows still to come, with countdowns</figcaption></figure>
+<figure class="shot tall"><button type="button" class="zoom" data-full="assets/img/c13.webp" data-cap="An upcoming show with ticket status and calendar button" aria-label="Enlarge screenshot 13: An upcoming show with ticket status and calendar button"><img src="assets/img/c13.webp" alt="An upcoming show with ticket status and calendar button" loading="lazy" decoding="async" width="768" height="1024"></button><figcaption><span>13</span>An upcoming show with ticket status and calendar button</figcaption></figure>
+<figure class="shot tall"><button type="button" class="zoom" data-full="assets/img/c14.webp" data-cap="Another upcoming show, with notes" aria-label="Enlarge screenshot 14: Another upcoming show, with notes"><img src="assets/img/c14.webp" alt="Another upcoming show, with notes" loading="lazy" decoding="async" width="768" height="1024"></button><figcaption><span>14</span>Another upcoming show, with notes</figcaption></figure>
+<figure class="shot tall"><button type="button" class="zoom" data-full="assets/img/c15.webp" data-cap="Log a show: the form for a concert I attended" aria-label="Enlarge screenshot 15: Log a show: the form for a concert I attended"><img src="assets/img/c15.webp" alt="Log a show: the form for a concert I attended" loading="lazy" decoding="async" width="768" height="1024"></button><figcaption><span>15</span>Log a show: the form for a concert I attended</figcaption></figure>
+<figure class="shot tall"><button type="button" class="zoom" data-full="assets/img/c16.webp" data-cap="Log a show: toggling to a concert I want to see" aria-label="Enlarge screenshot 16: Log a show: toggling to a concert I want to see"><img src="assets/img/c16.webp" alt="Log a show: toggling to a concert I want to see" loading="lazy" decoding="async" width="768" height="1024"></button><figcaption><span>16</span>Log a show: toggling to a concert I want to see</figcaption></figure>
+<figure class="shot tall"><button type="button" class="zoom" data-full="assets/img/c17.webp" data-cap="Log a show: venue, ticket and budget fields" aria-label="Enlarge screenshot 17: Log a show: venue, ticket and budget fields"><img src="assets/img/c17.webp" alt="Log a show: venue, ticket and budget fields" loading="lazy" decoding="async" width="768" height="1024"></button><figcaption><span>17</span>Log a show: venue, ticket and budget fields</figcaption></figure>
+<figure class="shot tall"><button type="button" class="zoom" data-full="assets/img/c18.webp" data-cap="Log a show: rating, setlist and notes" aria-label="Enlarge screenshot 18: Log a show: rating, setlist and notes"><img src="assets/img/c18.webp" alt="Log a show: rating, setlist and notes" loading="lazy" decoding="async" width="768" height="1024"></button><figcaption><span>18</span>Log a show: rating, setlist and notes</figcaption></figure>
+<figure class="shot tall"><button type="button" class="zoom" data-full="assets/img/c19.webp" data-cap="Log a show: photos, videos and who I went with" aria-label="Enlarge screenshot 19: Log a show: photos, videos and who I went with"><img src="assets/img/c19.webp" alt="Log a show: photos, videos and who I went with" loading="lazy" decoding="async" width="768" height="1024"></button><figcaption><span>19</span>Log a show: photos, videos and who I went with</figcaption></figure>
+<figure class="shot tall"><button type="button" class="zoom" data-full="assets/img/c20.webp" data-cap="The numbers: shows per year and most-seen artists" aria-label="Enlarge screenshot 20: The numbers: shows per year and most-seen artists"><img src="assets/img/c20.webp" alt="The numbers: shows per year and most-seen artists" loading="lazy" decoding="async" width="768" height="1024"></button><figcaption><span>20</span>The numbers: shows per year and most-seen artists</figcaption></figure>
+<figure class="shot tall"><button type="button" class="zoom" data-full="assets/img/c21.webp" data-cap="Most-seen artists and songs heard live most" aria-label="Enlarge screenshot 21: Most-seen artists and songs heard live most"><img src="assets/img/c21.webp" alt="Most-seen artists and songs heard live most" loading="lazy" decoding="async" width="768" height="1024"></button><figcaption><span>21</span>Most-seen artists and songs heard live most</figcaption></figure>
+<figure class="shot tall"><button type="button" class="zoom" data-full="assets/img/c22.webp" data-cap="Your Data: backup, restore and QR-code transfer between devices" aria-label="Enlarge screenshot 22: Your Data: backup, restore and QR-code transfer between devices"><img src="assets/img/c22.webp" alt="Your Data: backup, restore and QR-code transfer between devices" loading="lazy" decoding="async" width="768" height="1024"></button><figcaption><span>22</span>Your Data: backup, restore and QR-code transfer between devices</figcaption></figure>
+<figure class="shot tall"><button type="button" class="zoom" data-full="assets/img/c23.webp" data-cap="Installed on a phone&#x27;s home screen" aria-label="Enlarge screenshot 23: Installed on a phone&#x27;s home screen"><img src="assets/img/c23.webp" alt="Installed on a phone&#x27;s home screen" loading="lazy" decoding="async" width="768" height="1024"></button><figcaption><span>23</span>Installed on a phone&#x27;s home screen</figcaption></figure>
+      </div>
+    </div>
+
+    <aside class="shows">
+      <p class="eyebrow" style="margin-bottom:10px">See it · Exhibit C</p>
+      <h3>Live on GitHub Pages, installable on a phone’s home screen.</h3>
+      <div class="cta">
+        <a class="btn" href="https://ariellem01.github.io/setlist-diary/#/shows" target="_blank" rel="noopener">Live application ↗</a>
+        <a class="btn" href="https://ariellem01.github.io/setlist-diary/#diary=zjVbdbuM6Dn4Vji7O6QEcI07apgkWWCTp9GcmmRZNdotB0QvFZmxNZDGV5HjTxQJ9iL2Z1-uTHFB22pkzF7sXRVuZosiP30fy32InRkkkNmIkMiXtXkRitRcjMbYKtUYRCSdGDw-irLf1rt8ve6tsqzYiEveVydAWZB0b9bq900530On1-Z9k1O2KSAxH_S5MdbVic-kKZXJPJoLzeBqL6CR6EHOVSSciMam8R7vWCvm_j6XSHMilsrr9BRMslMnAFwiXWjoHR2u5Q0T4W_8PEYmp9AVmVmq-vywQ7mjLcd1aKpVDB0cGa3Bk8g8f2H6h9A6tiDjPZzJSROIzWnJoMJgGm2qLtpRGROJTFQJaouSA7qQy4jESt1ruMQNfExy8uw8w1quqhD4oBzkZI2GFIEv5rPjtDyJ6-D8SenyMGPJdTnmvVsfeHW8ZJUQDC49aSwtHN1s0aP_4BfzuKPnf4PejB7Hw0noY55xNJP5hLEqNDjOGrSq3m3BchWOHWUiPYVKZg2Q4PBGRuIYrucOQw9i4Gi2jwhke7r_lUT_JM69WXX8qInEjnXJN3Ced7lmnn4hIJINRbygiMUev1Rph4WWmqpLpIJ2Hu8oXaNdkswi-fGrYk8RwhVoTu4phnD5VCl3KZe_HMCdrlMnhUlNg9XEMCyoR5iovPCwkn53EMLFsdO3hxsA51ZzyaQxTlUuL3qOD32CsUyqICz-I4UJmCOM6XD-LIXDEkVEpQx7DHWkN98oXcO05qW4MS6k3sCTD7_IRRy31OqB2T1ZnB3dJL4aZ8l4jrPbtX3zcj-H89eX7V6rgs6Ea7gvp4RrmKM3f-Ttn5qXJ-NY83DiJYcqgfSFYFDKjmg9PY1ho9R59MoiDK2yEkJzx6zuEC7KHo5BQuoHXl-_m9eV7kx3TJhQvBhbaXDqPdquDTnpJDOfEth5mRBuYyHQDysDY5MFlrxfDPXHnqKVmSHv9GKaFLLcyN9jAaWgnmUgrdB5cQTWo33cIHBSsWAKeKOjo15T-msMb_57cSY_-tf52yhS7VQZzSzuEDiTJKEkaLvaYi8mw0VBoYJzfwpNBuCXDD4zdqrJ7uJV2E8EXrOETWof7NzpymlqFdtJjvgWAGz6ek_eYwUwZbNh4a2mlsXQND2-sNDk27LtTJncN3a6Nt7hVWcO26T7VFO4P40DLHbYku5VaOZlhS7CFekaghmNzItOyK9QLvSVD5YFaYy3dRrY8uqasiY8pNEN_4E2tylIF-TNrxttCOiVbwG90BhdWoclcy5kruVI-5M0k-Wgyjc617GDQDtZts_irk7eird3T7nS_Wg2eRCQuyHipDLrQweD15b9wTrlFDUuqGkImw0532Ome_jCC5pVTKetNMxz3SmslSy4i58KxfCW7aco3LfCpQg4V7jDdtDEvCgntTxgAGnfKKTKwSC2iOYybGXnv3g0wg7kyXLUlEdy1Y4P2ry_fHSyrAPFMrdD6PUzaOTuhvWOpcM0m3HsszGTwcVVZq1JpEGayygsflDRROQNYS2d-9yBhLQ2scE226ccpmRStj2CFqSyxMWC0f4riDep-8s3gtpuoNb8nrd3Dwu81Nm06GTCwvbMG2H43zMBMEUyV38M7xhF8-Tr9Cdjj6EHcGL1vlMGjiJqJ-pHVvFAmRXi3Fsua4LIgF7CcSkutmBae0k1BuoTF3mSW-_hRcv7DPP9UOQahbZ8T5bncX6mycIU85Y7GVkkj4dJKkzE6u2Z0zjFTaUP5OaKHOR5KwPk0XWVR85epRekry5bXa7iGKVXMWb3nSNjV2IRQQ3eeyw06fh8mKCuv1pUOS0duDqpcqrLZdUxKwemFpTJ8OVdhbi3lKtCC2TUtmhn9WdUqaOyky83-M9vdWgbRBTUVoXCuMnnDAb7GhmuN6GuiDEqZAo8KZoTJwBVyryXU2LKGuFTEIqsLgg1vNXxck2VxPzQBPD4-RqJqt8JdkTxv3XO1zlPeCCYaMS1gOGpWkd6g0006vV6A16bcO2dUNY1uYok2em-YNCISOXnRsrE4Tp7U8Uniqu7P28IgdOh-2Am1Zo38sCZMyIUFZz4WLAvz7u60u3Z5XX0b6F_6yMFv0u10md7TQjr-HFo8F9VrabyM4PIXr4Va-_6pHsrN-6Rg2RBctAOS4x208WpaIcx4sblQqLOweerDTvbPd-eP__kT" target="_blank" rel="noopener">A publicly shared diary ↗</a>
+        <a class="btn" href="https://github.com/ariellem01/setlist-diary" target="_blank" rel="noopener">Source code ↗</a>
+      </div>
+    </aside>
+  </div>
+</article>
+
+<section class="profile grain" id="exhibits" style="padding-bottom:clamp(48px,7vw,96px)">
+  <div class="wrap" style="display:block">
+    <p class="eyebrow" style="margin-bottom:18px">Index of exhibits</p>
+    <ul class="three" style="margin-top:0">
+      <li><b>A</b><a href="#a"><span>Cybersecurity + Data Privacy Daily Brief</span></a><p>Claude artifact · <a href="https://claude.ai/artifact/WPMUqpjQYMVvHpaEMURZ5d" target="_blank" rel="noopener" style="text-decoration:underline">latest briefing ↗</a></p></li>
+      <li><b>B</b><a href="#b"><span>Incident Communications Privilege Reviewer</span></a><p>Claude artifact · <a href="https://claude.ai/artifact/8XXdjYqixvS8fXWmHNqYsS" target="_blank" rel="noopener" style="text-decoration:underline">open tool ↗</a></p></li>
+      <li><b>C</b><a href="#c"><span>Setlist Diary</span></a><p>GitHub Pages app · <a href="https://ariellem01.github.io/setlist-diary/#/shows" target="_blank" rel="noopener" style="text-decoration:underline">open app ↗</a></p></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="foot-big">Technology, <em>supervised.</em> Judgment, <em>intact.</em></p>
+    <div class="foot-grid">
+      <div><h4>Arielle Mompoint</h4><p>J.D. Candidate, 2028<br>Howard University School of Law</p></div>
+      <div><h4>Tools</h4><ul><li><a href="https://claude.ai/artifact/WPMUqpjQYMVvHpaEMURZ5d" target="_blank" rel="noopener">Daily Brief</a></li><li><a href="https://claude.ai/artifact/8XXdjYqixvS8fXWmHNqYsS" target="_blank" rel="noopener">Privilege Reviewer</a></li><li><a href="https://ariellem01.github.io/setlist-diary/#/shows" target="_blank" rel="noopener">Setlist Diary</a></li></ul></div>
+      <div><h4>Elsewhere</h4><ul><li><a href="https://github.com/ariellem01" target="_blank" rel="noopener">GitHub · ariellem01</a></li><li><a href="#top">Back to top ↑</a></li></ul></div>
+    </div>
+    <p class="fine">Built for AI &amp; Legal Reasoning. Drafted with AI assistance, then designed and revised under my direction. The tools shown are practice and coursework projects and are not legal advice.</p>
+  </div>
+</footer>
+
+<dialog class="lb" id="lb" aria-label="Screenshot viewer">
+  <div class="lb-in">
+    <div class="lb-top"><span id="lb-cap"></span><span class="nav"><button type="button" id="lb-prev" aria-label="Previous">←</button><button type="button" id="lb-next" aria-label="Next">→</button><button type="button" id="lb-x">Close</button></span></div>
+    <img id="lb-img" alt="">
+  </div>
+</dialog>
+
+<script>
+(function(){
+  var dlg=document.getElementById('lb'),img=document.getElementById('lb-img'),cap=document.getElementById('lb-cap');
+  var list=[],i=0;
+  function show(n){i=(n+list.length)%list.length;var b=list[i];img.src=b.dataset.full;img.alt=b.dataset.cap;cap.textContent=b.dataset.cap}
+  document.querySelectorAll('.strip').forEach(function(s){
+    var btns=[].slice.call(s.querySelectorAll('.zoom'));
+    btns.forEach(function(b,k){b.addEventListener('click',function(){list=btns;show(k);dlg.showModal()})});
+  });
+  document.getElementById('lb-x').onclick=function(){dlg.close()};
+  document.getElementById('lb-prev').onclick=function(){show(i-1)};
+  document.getElementById('lb-next').onclick=function(){show(i+1)};
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+  dlg.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1)});
+})();
+</script>
+</body>
+</html>
